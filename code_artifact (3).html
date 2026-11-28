@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하늘빛교회 2026~2027 주일 예배 순서 안내</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        skybrand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc6fc',
+                            400: '#36aaf8',
+                            500: '#0c8ee9',
+                            600: '#0070c7',
+                            700: '#0159a1',
+                            800: '#064c85',
+                            900: '#0b406e',
+                            950: '#072a4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 화면에서는 전용 인쇄 영역 숨김 */
+        #printSheetContainer {
+            display: none;
+        }
+
+        /* 인쇄 전용 스타일 (@media print) */
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 12mm 10mm;
+            }
+
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-family: "Noto Sans KR", sans-serif !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* 웹 앱 UI 전부 숨김 */
+            #webAppContainer,
+            #detailModal,
+            #toast {
+                display: none !important;
+            }
+
+            /* 전용 인쇄 양식 표시 */
+            #printSheetContainer {
+                display: block !important;
+                width: 100%;
+            }
+
+            .print-header {
+                border-bottom: 2px solid #0f172a;
+                padding-bottom: 8px;
+                margin-bottom: 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+            }
+
+            .print-month-block {
+                margin-bottom: 18px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .print-month-title {
+                font-size: 13px;
+                font-weight: 700;
+                color: #0f172a;
+                background-color: #f1f5f9 !important;
+                border-left: 4px solid #0f172a;
+                padding: 4px 10px;
+                margin-bottom: 6px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .print-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 9.5px;
+                line-height: 1.35;
+                table-layout: fixed;
+            }
+
+            .print-table th,
+            .print-table td {
+                border: 1px solid #64748b;
+                padding: 4px 5px;
+                text-align: center;
+                word-break: keep-all;
+                overflow-wrap: break-word;
+            }
+
+            .print-table th {
+                background-color: #e2e8f0 !important;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .print-table td.text-left-cell {
+                text-align: left;
+                padding-left: 6px;
+            }
+
+            .print-table tr:nth-child(even) td {
+                background-color: #f8fafc !important;
+            }
+
+            /* 단일 주보 인쇄 모드 스타일 */
+            .single-bulletin-box {
+                max-width: 170mm;
+                margin: 0 auto;
+                border: 2px solid #0f172a;
+                padding: 18px 22px;
+            }
+
+            .bulletin-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 12px;
+                margin-top: 12px;
+            }
+
+            .bulletin-table th,
+            .bulletin-table td {
+                border: 1px solid #475569;
+                padding: 8px 12px;
+            }
+
+            .bulletin-table th {
+                width: 26%;
+                background-color: #f1f5f9 !important;
+                font-weight: 700;
+                text-align: center;
+            }
+
+            .bulletin-table td {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ========================================================= -->
+    <!-- 1. 웹 화면용 컨테이너 (인쇄 시 자동 숨김) -->
+    <!-- ========================================================= -->
+    <div id="webAppContainer" class="min-h-screen flex flex-col">
+        <!-- 상단 헤더 영역 -->
+        <header class="bg-gradient-to-r from-skybrand-900 via-skybrand-800 to-skybrand-700 text-white shadow-md sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-skybrand-200 text-xs sm:text-sm font-medium mb-1">
+                            <i data-lucide="church" class="w-4 h-4"></i>
+                            <span>하늘빛교회 예배 순서 내역 (2026.11.29 ~ 2027.12.26)</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">2026~2027 주일 예배 순서 및 위원 안내</h1>
+                    </div>
+
+                    <!-- 검색 및 인쇄 컨트롤 -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
+                        <div class="relative flex-1 sm:w-72">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-300 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="위원 이름, 찬송가, 성경, 설교제목 검색..."
+                                class="w-full pl-9 pr-8 py-2 bg-white/10 border border-white/20 rounded-xl text-sm text-white placeholder-skybrand-200 focus:outline-none focus:bg-white focus:text-slate-900 focus:placeholder-slate-400 transition-all"
+                            >
+                            <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <button id="printBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-white text-skybrand-900 hover:bg-skybrand-50 rounded-xl text-sm font-bold shadow-sm transition-colors">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            <span>인쇄용 표 출력</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 월별 탭 네비게이션 -->
+            <div class="bg-skybrand-950/40 border-t border-white/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <nav id="monthTabs" class="flex items-center gap-1.5 py-2.5 overflow-x-auto" aria-label="월별 선택">
+                        <!-- 자바스크립트로 월별 버튼 동적 생성 -->
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+            <!-- 현재 선택 상태 및 안내 바 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-skybrand-50 text-skybrand-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 id="currentViewTitle" class="text-lg font-bold text-slate-900">전체 월별·주차별 예배 일정</h2>
+                        <p id="currentViewSubtitle" class="text-xs sm:text-sm text-slate-500">PDF 원본 자료에 기재된 예배 순서 및 위원 내역입니다.</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-skybrand-600"></i>
+                        인쇄 시 깔끔한 A4 표 양식으로 자동 변환됩니다
+                    </span>
+                </div>
+            </div>
+
+            <!-- 결과 없음 안내 -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-semibold text-slate-800">일치하는 예배 일정이 없습니다</h3>
+                <p class="text-sm text-slate-500 mt-1">다른 검색어나 이름으로 다시 검색해 보세요.</p>
+                <button id="resetFilterBtn" class="mt-4 px-4 py-2 bg-skybrand-600 text-white text-sm font-medium rounded-xl hover:bg-skybrand-700 transition-colors">
+                    전체 일정 보기
+                </button>
+            </div>
+
+            <!-- 월별 > 주차별 카드 컨테이너 -->
+            <div id="scheduleContainer" class="space-y-10">
+                <!-- 자바스크립트로 월별 그룹 및 주차별 카드 동적 렌더링 -->
+            </div>
+
+        </main>
+
+        <!-- 푸터 -->
+        <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <p>하늘빛교회 2026~2027년 주일 예배 순서 내역 (원본 기준일: 2026.11.25)</p>
+                <p>※ 원본 PDF에 미기재된 항목은 빈칸(-)으로 표시됩니다.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. 전용 인쇄 양식 컨테이너 (인쇄 시에만 A4 표 형태로 출력) -->
+    <!-- ========================================================= -->
+    <div id="printSheetContainer"></div>
+
+    <!-- 상세 예배 순서지 모달 -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-skybrand-800 text-white px-6 py-4 flex items-center justify-between gap-4">
+                <div>
+                    <span id="modalBadge" class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-white/20 text-white mb-1"></span>
+                    <h3 id="modalDateTitle" class="text-lg font-bold"></h3>
+                </div>
+                <button id="closeModalBtn" class="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto text-sm">
+                <!-- 상세 내용 동적 삽입 -->
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button id="copyScheduleBtn" class="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs sm:text-sm font-medium transition-colors">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>순서 복사</span>
+                    </button>
+                    <button id="printSingleBtn" class="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs sm:text-sm font-medium transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>이 주일 순서표 인쇄</span>
+                    </button>
+                </div>
+                <button id="closeModalFooterBtn" class="px-4 py-2 bg-skybrand-600 hover:bg-skybrand-700 text-white rounded-xl text-xs sm:text-sm font-medium transition-colors">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 복사 완료 토스트 메시지 -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage">예배 순서가 클립보드에 복사되었습니다.</span>
+    </div>
+
+    <script>
+        // PDF 원본 자료(하늘빛교회 2026~2027년주일 예배 순서 내역)에 기재된 실제 데이터
+        const worshipData = [
+            // 2026년 11월
+            {
+                id: "2026-11-29", year: 2026, month: 11, weekInMonth: "11월 5주차", yearWeek: "48주",
+                date: "2026.11.29", time: "오전 10시30분", season: "대림절 첫번째주일",
+                prepHymns: "8장/104장/180장/274장/280장/254장/425장",
+                presider: "이영갑", callToWorship: "시 29:1~2,11", reading: "83. 빌립보서 4장",
+                openingHymn: "28장", scripture: "이사야 64:1~9", sermonTitle: "주님, 이 땅에 강림하소서",
+                prayer: "천연금사모", middleHymn: "104장", closingSermonHymn: "105장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "50장"
+            },
+
+            // 2026년 12월
+            {
+                id: "2026-12-06", year: 2026, month: 12, weekInMonth: "12월 1주차", yearWeek: "49주",
+                date: "2026.12.06", time: "오전 10시30분", season: "대림절 두째주일",
+                prepHymns: "66장/104장/135장/175장/501장/618장",
+                presider: "이영갑", callToWorship: "시 122:1~2", reading: "84. 히브리서 11장",
+                openingHymn: "14장", scripture: "베드로후서 3:8~15a", sermonTitle: "주님의 오심을 기다리며 사는 사람",
+                prayer: "박상용장로", middleHymn: "176장", closingSermonHymn: "312장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "50장"
+            },
+            {
+                id: "2026-12-13", year: 2026, month: 12, weekInMonth: "12월 2주차", yearWeek: "50주",
+                date: "2026.12.13", time: "오전 10시30분", season: "대림절 셋째주일",
+                prepHymns: "84장/103장/130장/272장/496장/501장",
+                presider: "이영갑", callToWorship: "3:4~5", reading: "85. 요한1서 4장",
+                openingHymn: "8장", scripture: "요한복음 1:6~8,19~28", sermonTitle: "손가락이 되어 주님을 가리키라",
+                prayer: "장혜자권사", middleHymn: "311장", closingSermonHymn: "105장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "50장"
+            },
+            {
+                id: "2026-12-20", year: 2026, month: 12, weekInMonth: "12월 3주차", yearWeek: "51주",
+                date: "2026.12.20", time: "오전 10시30분", season: "대림절 넷째주일",
+                prepHymns: "20장/97장/105장/138장/203장/322장",
+                presider: "이영갑", callToWorship: "시 146~48", reading: "86. 요한계시록",
+                openingHymn: "9장", scripture: "사무엘하 7:1~11,16", sermonTitle: "우리 삶의 주인 되시는 하나님",
+                prayer: "윤은경권사", middleHymn: "103장", closingSermonHymn: "438장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "50장"
+            },
+            {
+                id: "2026-12-25", year: 2026, month: 12, weekInMonth: "성탄절", yearWeek: "성탄절",
+                date: "2026.12.25", time: "오전 10시30분", season: "성탄절",
+                prepHymns: "14장/110장/115장/118장/137장/569장",
+                presider: "이영갑", callToWorship: "사 9:6, 요 1:14", reading: "119. 성탄절(1)",
+                openingHymn: "115장", scripture: "요한복음 1:(1-9),10-18", sermonTitle: "말씀이 육신되어 우리 가운데 거하셨다.",
+                prayer: "김재규목사", middleHymn: "122장", closingSermonHymn: "123장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "50장"
+            },
+            {
+                id: "2026-12-27", year: 2026, month: 12, weekInMonth: "12월 4주차", yearWeek: "52주",
+                date: "2026.12.27", time: "오전 10시30분", season: "성탄절후 첫째주일",
+                prepHymns: "69장/80장/87장/120장/582장/593장",
+                presider: "이영갑", callToWorship: "시 90:4,12", reading: "87. 계시",
+                openingHymn: "301장", scripture: "이사야 61:10~62:3", sermonTitle: "시온의 영광이 빛나는 아침",
+                prayer: "천연금사모", middleHymn: "258장", closingSermonHymn: "341장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "50장"
+            },
+
+            // 2027년 1월
+            {
+                id: "2027-01-01-eve", year: 2027, month: 1, weekInMonth: "송구영신", yearWeek: "송구영신",
+                date: "2027.01.01", time: "오전 10시30분", season: "새해전야/송구영신의 밤",
+                prepHymns: "",
+                presider: "이영갑", callToWorship: "시 116:12~17", reading: "93. 새해(1)",
+                openingHymn: "79장", scripture: "요한복음 8:31~36절", sermonTitle: "예수님 안에 머물러야 자유케 됩니다.",
+                prayer: "", middleHymn: "586장", closingSermonHymn: "552장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: ""
+            },
+            {
+                id: "2027-01-01-new", year: 2027, month: 1, weekInMonth: "신년원단", yearWeek: "신년원단",
+                date: "2027.01.01", time: "오전 10시30분", season: "신년원단",
+                prepHymns: "",
+                presider: "이영갑", callToWorship: "시 116:12~17", reading: "94. 새해(2)",
+                openingHymn: "14장", scripture: "누가복음 2:21~32", sermonTitle: "주님의 말씀따라 성령님에 이끌리는 삶",
+                prayer: "", middleHymn: "430장", closingSermonHymn: "550장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: ""
+            },
+            {
+                id: "2027-01-03", year: 2027, month: 1, weekInMonth: "1월 1주차", yearWeek: "1주",
+                date: "2027.01.03", time: "오전 10시30분", season: "성탄절후 둘째주일/신년주일",
+                prepHymns: "93장/137장/201장/253장/305장/370장",
+                presider: "이영갑", callToWorship: "시 90:1-2, 4:24", reading: "1. 시편 1편",
+                openingHymn: "14장", scripture: "요한복음 1:10~18", sermonTitle: "말씀이 육신이 되어 우리 가운데 거하시매",
+                prayer: "정영목사", middleHymn: "552장", closingSermonHymn: "285장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-01-10", year: 2027, month: 1, weekInMonth: "1월 2주차", yearWeek: "2주",
+                date: "2027.01.10", time: "오전 10시30분", season: "주현절 후 첫째주일",
+                prepHymns: "32장/42장/95장/187장/196장/383장",
+                presider: "이제호", callToWorship: "3:16", reading: "2. 시편 2편",
+                openingHymn: "8장", scripture: "사도행전 19:1~7", sermonTitle: "너희가 믿을 때에 성령을 받았느냐",
+                prayer: "박상용장로", middleHymn: "621장", closingSermonHymn: "191장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-01-17", year: 2027, month: 1, weekInMonth: "1월 3주차", yearWeek: "3주",
+                date: "2027.01.17", time: "오전 10시30분", season: "주현절 후 둘째 주일",
+                prepHymns: "28장/216장/329장/447장/484장/540장",
+                presider: "이영갑", callToWorship: "시 139:1~2,17", reading: "3. 시편 4편",
+                openingHymn: "9장", scripture: "고린도전서 6:12~20", sermonTitle: "무엇에게 우리를 내어주고 있는가",
+                prayer: "장혜자권사", middleHymn: "420장", closingSermonHymn: "213장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-01-24", year: 2027, month: 1, weekInMonth: "1월 4주차", yearWeek: "4주",
+                date: "2027.01.24", time: "오전 10시30분", season: "주현절 후 셋째주일",
+                prepHymns: "88장/302장/340장/379장/409장/494장",
+                presider: "이제호", callToWorship: "막 1:14~15", reading: "4. 시편 5편",
+                openingHymn: "10장", scripture: "마가복음 1:14~20", sermonTitle: "이미 시작된 하나님 나라를 위하여",
+                prayer: "윤은경권사", middleHymn: "315장", closingSermonHymn: "314장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-01-31", year: 2027, month: 1, weekInMonth: "1월 5주차", yearWeek: "5주",
+                date: "2027.01.31", time: "오전 10시30분", season: "주현절 후 넷째주일",
+                prepHymns: "14장/322장/357장/399장/421장/436장",
+                presider: "이영갑", callToWorship: "시 111:1~2", reading: "5. 시편 8편",
+                openingHymn: "28장", scripture: "신명기 18:15~20", sermonTitle: "듣는 말씀, 들리는 말씀",
+                prayer: "천연금사모", middleHymn: "88장", closingSermonHymn: "200장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 2월
+            {
+                id: "2027-02-07", year: 2027, month: 2, weekInMonth: "2월 1주차", yearWeek: "6주",
+                date: "2027.02.07", time: "오전 10시30분", season: "주님의 산상변모일",
+                prepHymns: "81장/87장/428장/445장/458장/504장",
+                presider: "이영갑", callToWorship: "9:2~3", reading: "6. 시편 10편",
+                openingHymn: "14장", scripture: "마가복음 9:2~9", sermonTitle: "보고, 듣고, 체험한 메시아 예수",
+                prayer: "박상용장로", middleHymn: "35장", closingSermonHymn: "319장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-02-14", year: 2027, month: 2, weekInMonth: "2월 2주차", yearWeek: "7주",
+                date: "2027.02.14", time: "오전 10시30분", season: "사순절 첫째주일",
+                prepHymns: "15장/274장/279장/364장/433장/523장",
+                presider: "이제호", callToWorship: "시 51:1~3,17", reading: "7. 시편 13편",
+                openingHymn: "8장", scripture: "마가복음 1:9~15", sermonTitle: "예수의 정체성",
+                prayer: "장혜자권사", middleHymn: "96장", closingSermonHymn: "94장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-02-21", year: 2027, month: 2, weekInMonth: "2월 3주차", yearWeek: "8주",
+                date: "2027.02.21", time: "오전 10시30분", season: "사순절 둘째주일",
+                prepHymns: "39장/341장/385장/415장/447장/546장",
+                presider: "이영갑", callToWorship: "막 8:35~36", reading: "8. 시편 14편",
+                openingHymn: "9장", scripture: "창세기 17:1~7,15~16", sermonTitle: "새 이름과 영원한 언약",
+                prayer: "윤은경권사", middleHymn: "305장", closingSermonHymn: "299장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-02-28", year: 2027, month: 2, weekInMonth: "2월 4주차", yearWeek: "9주",
+                date: "2027.02.28", time: "오전 10시30분", season: "사순절 셋째주일",
+                prepHymns: "79장/149장/151장/422장/426장/439장",
+                presider: "이제호", callToWorship: "시 63:1-2", reading: "9. 시편 15편",
+                openingHymn: "10장", scripture: "고린도전서 1:18~25", sermonTitle: "십자가, 하나님의 능력",
+                prayer: "천연금사모", middleHymn: "303장", closingSermonHymn: "150장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 3월
+            {
+                id: "2027-03-07", year: 2027, month: 3, weekInMonth: "3월 1주차", yearWeek: "10주",
+                date: "2027.03.07", time: "오전 10시30분", season: "사순절 넷째주일",
+                prepHymns: "37장/294장/304장/305장/544장/615장",
+                presider: "이영갑", callToWorship: "요 3:17~18", reading: "10. 시편 16편",
+                openingHymn: "14장", scripture: "요한복음 3:14~21", sermonTitle: "높이 들린 인자를 바라(믿음)으로 영생을 누림",
+                prayer: "박상용장로", middleHymn: "383장", closingSermonHymn: "515장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-03-14", year: 2027, month: 3, weekInMonth: "3월 2주차", yearWeek: "11주",
+                date: "2027.03.14", time: "오전 10시30분", season: "사순절 다섯째주일",
+                prepHymns: "31장/254장/282장/326장/415장/459장",
+                presider: "이제호", callToWorship: "요 12:24~25", reading: "11. 시편 17편",
+                openingHymn: "8장", scripture: "예레미야 31:31-34", sermonTitle: "새 언약을 맺으리라",
+                prayer: "장혜자권사", middleHymn: "546장", closingSermonHymn: "533장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-03-21", year: 2027, month: 3, weekInMonth: "3월 3주차", yearWeek: "12주",
+                date: "2027.03.21", time: "오전 10시30분", season: "종려주일/고난주일",
+                prepHymns: "33장/91장/139장/142장/262장/298장",
+                presider: "이영갑", callToWorship: "막 11:9~10", reading: "129. 종려주일",
+                openingHymn: "143장", scripture: "마가복음 15:1-39 (40-47)", sermonTitle: "실패라는 이름의 왕좌",
+                prayer: "윤은경권사", middleHymn: "143장", closingSermonHymn: "151장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-03-28", year: 2027, month: 3, weekInMonth: "3월 4주차", yearWeek: "13주",
+                date: "2027.03.28", time: "오전 10시30분", season: "부활주일",
+                prepHymns: "25장/159장/161장/162장/165장/169장",
+                presider: "이영갑", callToWorship: "마 28:5~6", reading: "133. 부활절(1)",
+                openingHymn: "161장", scripture: "마가복음 16:1~8", sermonTitle: "마침내 도착한 죽음의 끝",
+                prayer: "천연금사모", middleHymn: "516장", closingSermonHymn: "87장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 4월
+            {
+                id: "2027-04-04", year: 2027, month: 4, weekInMonth: "4월 1주차", yearWeek: "14주",
+                date: "2027.04.04", time: "오전 10시30분", season: "부활절 둘째주일",
+                prepHymns: "170장/171장/221장/252장/456장/545장",
+                presider: "이영갑", callToWorship: "요 20:26", reading: "14. 시편 24편",
+                openingHymn: "14장", scripture: "요한1서 1:1~2:2", sermonTitle: "오늘을 살아가는 참 신앙인이 되려면",
+                prayer: "박상용장로", middleHymn: "220장", closingSermonHymn: "201장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-04-11", year: 2027, month: 4, weekInMonth: "4월 2주차", yearWeek: "15주",
+                date: "2027.04.11", time: "오전 10시30분", season: "부활절 셋째주일",
+                prepHymns: "15장/85장/164장/464장/469장/615장",
+                presider: "이제호", callToWorship: "시 133:1~3", reading: "15. 시편 27편",
+                openingHymn: "8장", scripture: "사도행전 3:12~19", sermonTitle: "왜 우리를 주목하느냐",
+                prayer: "장혜자권사", middleHymn: "288장", closingSermonHymn: "272장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-04-18", year: 2027, month: 4, weekInMonth: "4월 3주차", yearWeek: "16주",
+                date: "2027.04.18", time: "오전 10시30분", season: "부활절 넷째주일",
+                prepHymns: "65장/83장/390장/413장/517장/567장",
+                presider: "이영갑", callToWorship: "사 2:3", reading: "16. 시편 28편",
+                openingHymn: "9장", scripture: "요한1서 3:16~24", sermonTitle: "참사랑",
+                prayer: "윤은경권사", middleHymn: "64장", closingSermonHymn: "304장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-04-25", year: 2027, month: 4, weekInMonth: "4월 4주차", yearWeek: "17주",
+                date: "2027.04.25", time: "오전 10시30분", season: "부활절 다섯째주일",
+                prepHymns: "17장/90장/218장/299장/315장/431장",
+                presider: "이제호", callToWorship: "시 146:3~5", reading: "17. 시편 29편",
+                openingHymn: "10장", scripture: "요한복음 15:1~8", sermonTitle: "포도나무 안에서 참된 영광이 되는",
+                prayer: "천연금사모", middleHymn: "23장", closingSermonHymn: "463장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 5월
+            {
+                id: "2027-05-02", year: 2027, month: 5, weekInMonth: "5월 1주차", yearWeek: "18주",
+                date: "2027.05.02", time: "오전 10시30분", season: "부활절 여섯째 주일/어린이주일",
+                prepHymns: "86장/284장/288장/342장/357장/394장",
+                presider: "이영갑", callToWorship: "막 9:37", reading: "96. 어린이주일",
+                openingHymn: "560장", scripture: "골로새서 3:21", sermonTitle: "복음의 말씀으로 자녀를 기르십시오",
+                prayer: "박상용장로", middleHymn: "70장", closingSermonHymn: "563장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-05-09", year: 2027, month: 5, weekInMonth: "5월 2주차", yearWeek: "19주",
+                date: "2027.05.09", time: "오전 10시30분", season: "부활절 일곱째 주일/어버이주일",
+                prepHymns: "36장/20장/341장/421장/436장/449장",
+                presider: "이영갑", callToWorship: "16:1~3", reading: "98. 어버이 주일",
+                openingHymn: "579장", scripture: "출애굽기 20:12", sermonTitle: "그 사랑 앞에서",
+                prayer: "장혜자권사", middleHymn: "64장", closingSermonHymn: "559장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-05-16", year: 2027, month: 5, weekInMonth: "5월 3주차", yearWeek: "20주",
+                date: "2027.05.16", time: "오전 10시30분", season: "성령강림절",
+                prepHymns: "12장/186장/189장/193장/290장/536장",
+                presider: "이영갑", callToWorship: "행 2:2~4", reading: "135. 성령강림(1)",
+                openingHymn: "182장", scripture: "에스겔 37:1~14", sermonTitle: "(말씀)과 생기로 다시 사는 교회",
+                prayer: "윤은경권사", middleHymn: "183장", closingSermonHymn: "182장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-05-23", year: 2027, month: 5, weekInMonth: "5월 4주차", yearWeek: "21주",
+                date: "2027.05.23", time: "오전 10시30분", season: "",
+                prepHymns: "8장/42장/187장/499장/514장/571장",
+                presider: "이영갑", callToWorship: "11:36", reading: "21. 시편 34편",
+                openingHymn: "8장", scripture: "요한복음 3:1~17", sermonTitle: "하나님이 세상을 이처럼 사랑하사",
+                prayer: "천연금사모", middleHymn: "195장", closingSermonHymn: "161장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-05-30", year: 2027, month: 5, weekInMonth: "5월 5주차", yearWeek: "22주",
+                date: "2027.05.30", time: "오전 10시30분", season: "성령강림절 후 둘째 주일",
+                prepHymns: "67장/295장/329장/336장/422장/547장",
+                presider: "이제호", callToWorship: "막 2:27~28", reading: "22. 시편 37편",
+                openingHymn: "9장", scripture: "마가복음 2:23~3:6", sermonTitle: "사람의 생명을 구하는 시간, 안식일",
+                prayer: "박상용장로", middleHymn: "419장", closingSermonHymn: "191장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 6월
+            {
+                id: "2027-06-06", year: 2027, month: 6, weekInMonth: "6월 1주차", yearWeek: "23주",
+                date: "2027.06.06", time: "오전 10시30분", season: "성령강림절 후 셋째주일",
+                prepHymns: "68장/331장/391장/402장/417장/453장",
+                presider: "이영갑", callToWorship: "시 104:33~34", reading: "23. 시편 43편",
+                openingHymn: "14장", scripture: "창세기 3:8~15", sermonTitle: "절망의 심연에서 솟아나는 소망",
+                prayer: "장혜자권사", middleHymn: "67장", closingSermonHymn: "540장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-06-13", year: 2027, month: 6, weekInMonth: "6월 2주차", yearWeek: "24주",
+                date: "2027.06.13", time: "오전 10시30분", season: "성령강림절 후 넷째주일",
+                prepHymns: "39장/208장/289장/344장/431장/504장",
+                presider: "이제호", callToWorship: "시 107:1,9", reading: "24. 시편 46편",
+                openingHymn: "8장", scripture: "고린도후서 5:6~17", sermonTitle: "새 창조 새사람",
+                prayer: "윤은경권사", middleHymn: "39장", closingSermonHymn: "436장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-06-20", year: 2027, month: 6, weekInMonth: "6월 3주차", yearWeek: "25주",
+                date: "2027.06.20", time: "오전 10시30분", season: "성령강림절 후 다섯째주일",
+                prepHymns: "70장/345장/388장/40장/413장/432장",
+                presider: "이영갑", callToWorship: "고후 4:8~10", reading: "25. 시편 47편",
+                openingHymn: "9장", scripture: "마가복음 4:35~41", sermonTitle: "이분은 누구신가",
+                prayer: "천연금사모", middleHymn: "429장", closingSermonHymn: "79장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-06-27", year: 2027, month: 6, weekInMonth: "6월 4주차", yearWeek: "26주",
+                date: "2027.06.27", time: "오전 10시30분", season: "성령강림절 후 여섯째주일",
+                prepHymns: "96장/272장/295장/363장/407장/472장",
+                presider: "이제호", callToWorship: "시 30:4~5", reading: "26. 시편 50편",
+                openingHymn: "10장", scripture: "사무엘하 1:1,17~27", sermonTitle: "믿음의 노래로 경계를 넘어가는 사람들",
+                prayer: "박상용장로", middleHymn: "36장", closingSermonHymn: "455장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 7월
+            {
+                id: "2027-07-04", year: 2027, month: 7, weekInMonth: "7월 1주차", yearWeek: "27주",
+                date: "2027.07.04", time: "오전 10시30분", season: "감사절(1)",
+                prepHymns: "9장/30장/384장/484장/497장/505장",
+                presider: "이영갑", callToWorship: "시 100:1-3", reading: "105. 감사절(1)",
+                openingHymn: "28장", scripture: "", sermonTitle: "약할 때 강함 되시는 주님 / 보물이 있는 곳에 마음도",
+                prayer: "장혜자권사", middleHymn: "487장/588장", closingSermonHymn: "436장/95장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-07-11", year: 2027, month: 7, weekInMonth: "7월 2주차", yearWeek: "28주",
+                date: "2027.07.11", time: "오전 10시30분", season: "성령강림절 후 여덟째 주일",
+                prepHymns: "38장/102장/252장/253장/287장/461장",
+                presider: "이제호", callToWorship: "5:19~20", reading: "28. 시편 63편",
+                openingHymn: "8장", scripture: "마가복음 6:14~29", sermonTitle: "참된 성공이란",
+                prayer: "윤은경권사", middleHymn: "461장", closingSermonHymn: "495장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-07-18", year: 2027, month: 7, weekInMonth: "7월 3주차", yearWeek: "29주",
+                date: "2027.07.18", time: "오전 10시30분", season: "성령강림절 후 아홉째 주일",
+                prepHymns: "26장/41장/144장/441장/462장/600장",
+                presider: "이영갑", callToWorship: "시 89:1~2", reading: "29. 시편 65편",
+                openingHymn: "9장", scripture: "에베소서 2:11-22", sermonTitle: "함께 지어져 가는 교회",
+                prayer: "천연금사모", middleHymn: "455장", closingSermonHymn: "80장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-07-25", year: 2027, month: 7, weekInMonth: "7월 4주차", yearWeek: "30주",
+                date: "2027.07.25", time: "오전 10시30분", season: "성령강림절 후 열째 주일",
+                prepHymns: "20장/286장/293장/309장/343장/401장",
+                presider: "이제호", callToWorship: "시 100:4~5", reading: "30. 시편 67편",
+                openingHymn: "10장", scripture: "에베소서 3:14~21", sermonTitle: "속사람의 강건함에서 하나님의 충만함까지",
+                prayer: "박상용장로", middleHymn: "304장", closingSermonHymn: "210장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 8월
+            {
+                id: "2027-08-01", year: 2027, month: 8, weekInMonth: "8월 1주차", yearWeek: "31주",
+                date: "2027.08.01", time: "오전 10시30분", season: "성령강림절 후 열한째 주일",
+                prepHymns: "13장/214장/376장/377장/395장/426장",
+                presider: "이영갑", callToWorship: "요 6:35,37", reading: "31. 시편 68편",
+                openingHymn: "14장", scripture: "요한복음 6:24~35", sermonTitle: "사람은 무엇으로 사는가",
+                prayer: "장혜자권사", middleHymn: "94장", closingSermonHymn: "93장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-08-08", year: 2027, month: 8, weekInMonth: "8월 2주차", yearWeek: "32주",
+                date: "2027.08.08", time: "오전 10시30분", season: "성령강림절 후 열둘째 주일",
+                prepHymns: "29장/198장/212장/454장/466장/503장",
+                presider: "이제호", callToWorship: "시 34:1~2", reading: "32. 시편 71편",
+                openingHymn: "8장", scripture: "사무엘하 18:5-9,15,31-33", sermonTitle: "죄의 전염성과 비극적 종말",
+                prayer: "윤은경권사", middleHymn: "310장", closingSermonHymn: "260장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-08-15", year: 2027, month: 8, weekInMonth: "8월 3주차", yearWeek: "33주",
+                date: "2027.08.15", time: "오전 10시30분", season: "나라사랑(1)",
+                prepHymns: "23장/228장/366장/469장/552장/623장",
+                presider: "이영갑", callToWorship: "시 126:1~2", reading: "99. 나라사랑(1)",
+                openingHymn: "9장", scripture: "", sermonTitle: "오직 성령으로 충만함을 받으라",
+                prayer: "천연금사모", middleHymn: "420장", closingSermonHymn: "336장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-08-22", year: 2027, month: 8, weekInMonth: "8월 4주차", yearWeek: "34주",
+                date: "2027.08.22", time: "오전 10시30분", season: "성령강림절 후 열넷째 주일",
+                prepHymns: "35장/203장/205장/350장/355장/542장",
+                presider: "이제호", callToWorship: "요 6:35", reading: "34. 시편 72편",
+                openingHymn: "10장", scripture: "요한복음 6:56~69", sermonTitle: "예수를 삼켜 예수로 살라",
+                prayer: "박상용장로", middleHymn: "84장", closingSermonHymn: "428장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-08-29", year: 2027, month: 8, weekInMonth: "8월 5주차", yearWeek: "35주",
+                date: "2027.08.29", time: "오전 10시30분", season: "성령강림절 후 열다섯째 주일",
+                prepHymns: "204장/281장/331장/420장/424장/542장",
+                presider: "이영갑", callToWorship: "시 15:1~3", reading: "35. 시편 84편",
+                openingHymn: "28장", scripture: "아가 2:8~13", sermonTitle: "봄의 생명으로 부르는 하나님의 사랑",
+                prayer: "장혜자권사", middleHymn: "299장", closingSermonHymn: "304장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 9월
+            {
+                id: "2027-09-05", year: 2027, month: 9, weekInMonth: "9월 1주차", yearWeek: "36주",
+                date: "2027.09.05", time: "오전 10시30분", season: "성령강림절 후 열여섯째 주일",
+                prepHymns: "65장/337장/374장/449장/465장/548장",
+                presider: "이영갑", callToWorship: "시 5:7", reading: "36. 시편 90편",
+                openingHymn: "14장", scripture: "야고보서 2:1~17", sermonTitle: "차별이 없는 믿음의 공동체",
+                prayer: "윤은경권사", middleHymn: "403장", closingSermonHymn: "459장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-09-12", year: 2027, month: 9, weekInMonth: "9월 2주차", yearWeek: "37주",
+                date: "2027.09.12", time: "오전 10시30분", season: "성령강림절 후 열일곱째 주일",
+                prepHymns: "24장/213장/324장/328장/339장/448장",
+                presider: "이제호", callToWorship: "시 116:1~2", reading: "37. 시편 91편",
+                openingHymn: "8장", scripture: "마가복음 8:27~38", sermonTitle: "누구든지 나를 따라오려거든",
+                prayer: "천연금사모", middleHymn: "94장", closingSermonHymn: "323장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-09-19", year: 2027, month: 9, weekInMonth: "9월 3주차", yearWeek: "38주",
+                date: "2027.09.19", time: "오전 10시30분", season: "성령강림절 후 열여덟째 주일",
+                prepHymns: "89장/94장/338장/348장/435장/455장",
+                presider: "이영갑", callToWorship: "시 20:7-8", reading: "38. 시편 92편",
+                openingHymn: "9장", scripture: "잠언 31:10~31", sermonTitle: "삶을 바꾸는 지혜로운 리더",
+                prayer: "박상용장로", middleHymn: "218장", closingSermonHymn: "595장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-09-26", year: 2027, month: 9, weekInMonth: "9월 4주차", yearWeek: "39주",
+                date: "2027.09.26", time: "오전 10시30분", season: "성령강림절 후 열아홉째 주일",
+                prepHymns: "71장/312장/369장/383장/418장/543장",
+                presider: "이제호", callToWorship: "시 113:1-3", reading: "시편 95편",
+                openingHymn: "10장", scripture: "야고보서 5:13~20", sermonTitle: "믿음의 가장 거룩한 행위, 기도",
+                prayer: "장혜자권사", middleHymn: "370장", closingSermonHymn: "369장",
+                offeringCommittee: "김희선권사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 10월
+            {
+                id: "2027-10-03", year: 2027, month: 10, weekInMonth: "10월 1주차", yearWeek: "40주",
+                date: "2027.10.03", time: "오전 10시30분", season: "감사절(2)",
+                prepHymns: "68장/342장/370장/372장/488장/549장",
+                presider: "이영갑", callToWorship: "시 105:1~2", reading: "106. 감사절(2)",
+                openingHymn: "14장", scripture: "", sermonTitle: "",
+                prayer: "윤은경권사", middleHymn: "272장/588장", closingSermonHymn: "461장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-10-10", year: 2027, month: 10, weekInMonth: "10월 2주차", yearWeek: "41주",
+                date: "2027.10.10", time: "오전 10시30분", season: "성령강림절 후 스물한번째 주일",
+                prepHymns: "73장/317장/336장/367장/392장/541장",
+                presider: "이제호", callToWorship: "시 105:3~4", reading: "41. 시편 97편",
+                openingHymn: "8장", scripture: "욥기 23:1~9,16~17", sermonTitle: "하나님을 향한 갈망",
+                prayer: "천연금사모", middleHymn: "419장", closingSermonHymn: "453장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-10-17", year: 2027, month: 10, weekInMonth: "10월 3주차", yearWeek: "42주",
+                date: "2027.10.17", time: "오전 10시30분", season: "성령강림절 후 스물두번째 주일",
+                prepHymns: "34장/64장/260장/279장/316장/451장",
+                presider: "이영갑", callToWorship: "시 107:1~3", reading: "42. 시편 98편",
+                openingHymn: "9장", scripture: "히브리서 5:1~10", sermonTitle: "고난과 순종의 대제사장, 예수",
+                prayer: "박상용장로", middleHymn: "200장", closingSermonHymn: "310장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-10-24", year: 2027, month: 10, weekInMonth: "10월 4주차", yearWeek: "43주",
+                date: "2027.10.24", time: "오전 10시30분", season: "성령강림절 후 스물셋째 주일",
+                prepHymns: "18장/93장/393장/414장/441장/473장",
+                presider: "이제호", callToWorship: "시 34:3~4", reading: "43. 시편 99편",
+                openingHymn: "10장", scripture: "마가복음 10:46~52", sermonTitle: "십자가를 향한 고귀한 발걸음",
+                prayer: "장혜자권사", middleHymn: "95장", closingSermonHymn: "433장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-10-31", year: 2027, month: 10, weekInMonth: "10월 5주차", yearWeek: "44주",
+                date: "2027.10.31", time: "오전 10시30분", season: "종교개혁주일",
+                prepHymns: "41장/211장/218장/292장/314장/387장",
+                presider: "이영갑", callToWorship: "시 46:1~3", reading: "104. 종교개혁주일",
+                openingHymn: "28장", scripture: "", sermonTitle: "온전한 회복을 위하여 / 예수 그리스도를 바라보라",
+                prayer: "윤은경권사", middleHymn: "287장", closingSermonHymn: "218장",
+                offeringCommittee: "이제영집사", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 11월
+            {
+                id: "2027-11-07", year: 2027, month: 11, weekInMonth: "11월 1주차", yearWeek: "45주",
+                date: "2027.11.07", time: "오전 10시30분", season: "성령강림절 후 스물다섯째 주일",
+                prepHymns: "42장/50장/85장/213장/298장/301장",
+                presider: "이영갑", callToWorship: "12:1", reading: "45. 시편 103편",
+                openingHymn: "14장", scripture: "히브리서 9:24~28", sermonTitle: "",
+                prayer: "천연금사모", middleHymn: "543장", closingSermonHymn: "309장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-11-14", year: 2027, month: 11, weekInMonth: "11월 2주차", yearWeek: "46주",
+                date: "2027.11.14", time: "오전 10시30분", season: "성령강림절 후 스물여섯째 주일",
+                prepHymns: "30장/179장/251장/321장/365장/450장",
+                presider: "이제호", callToWorship: "11:6", reading: "46. 시편 104편",
+                openingHymn: "8장", scripture: "마가복음 13:1~8", sermonTitle: "그날 앞에 오늘을 살아갑시다.",
+                prayer: "박상용장로", middleHymn: "438장", closingSermonHymn: "515장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-11-21", year: 2027, month: 11, weekInMonth: "11월 3주차", yearWeek: "47주",
+                date: "2027.11.21", time: "오전 10시30분", season: "왕이신 그리스도의 주일",
+                prepHymns: "24장/139장/174장/201장/516장/619장",
+                presider: "이영갑", callToWorship: "시 24:7~10", reading: "47. 시편 105편",
+                openingHymn: "9장", scripture: "사무엘하 23:1~7", sermonTitle: "다윗의 마지막 노래",
+                prayer: "장혜자권사", middleHymn: "94장", closingSermonHymn: "491장",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+            {
+                id: "2027-11-28", year: 2027, month: 11, weekInMonth: "11월 4주차", yearWeek: "48주",
+                date: "2027.11.28", time: "오전 10시30분", season: "",
+                prepHymns: "",
+                presider: "이영갑", callToWorship: "", reading: "48. 시편 106편",
+                openingHymn: "10장", scripture: "", sermonTitle: "",
+                prayer: "윤은경권사", middleHymn: "", closingSermonHymn: "",
+                offeringCommittee: "신경은성도", offeringPrayer: "이영갑", closingHymn: "51장"
+            },
+
+            // 2027년 12월
+            {
+                id: "2027-12-05", year: 2027, month: 12, weekInMonth: "12월 1주차", yearWeek: "49주",
+                date: "2027.12.05", time: "오전 10시30분", season: "",
+                prepHymns: "",
+                presider: "이영갑", callToWorship: "", reading: "49. 시편 108편",
+                openingHymn: "", scripture: "", sermonTitle: "",
+                prayer: "천연금사모", middleHymn: "", closingSermonHymn: "",
+                offeringCommittee: "", offeringPrayer: "", closingHymn: "51장"
+            },
+            {
+                id: "2027-12-12", year: 2027, month: 12, weekInMonth: "12월 2주차", yearWeek: "50주",
+                date: "2027.12.12", time: "오전 10시30분", season: "",
+                prepHymns: "",
+                presider: "이영갑", callToWorship: "", reading: "50. 시편 116편",
+                openingHymn: "", scripture: "", sermonTitle: "",
+                prayer: "", middleHymn: "", closingSermonHymn: "",
+                offeringCommittee: "", offeringPrayer: "", closingHymn: "51장"
+            },
+            {
+                id: "2027-12-19", year: 2027, month: 12, weekInMonth: "12월 3주차", yearWeek: "51주",
+                date: "2027.12.19", time: "오전 10시30분", season: "",
+                prepHymns: "",
+                presider: "이영갑", callToWorship: "", reading: "51. 시편 118편",
+                openingHymn: "", scripture: "", sermonTitle: "",
+                prayer: "", middleHymn: "", closingSermonHymn: "",
+                offeringCommittee: "", offeringPrayer: "", closingHymn: "51장"
+            },
+            {
+                id: "2027-12-25", year: 2027, month: 12, weekInMonth: "성탄절", yearWeek: "성탄절",
+                date: "2027.12.25", time: "오전 10시30분", season: "성탄절",
+                prepHymns: "",
+                presider: "이영갑", callToWorship: "", reading: "120. 성탄절(2)",
+                openingHymn: "", scripture: "", sermonTitle: "",
+                prayer: "", middleHymn: "", closingSermonHymn: "",
+                offeringCommittee: "", offeringPrayer: "", closingHymn: "51장"
+            },
+            {
+                id: "2027-12-26", year: 2027, month: 12, weekInMonth: "12월 4주차", yearWeek: "52주",
+                date: "2027.12.26", time: "오전 10시30분", season: "",
+                prepHymns: "",
+                presider: "이영갑", callToWorship: "", reading: "52. 시편 119편",
+                openingHymn: "", scripture: "", sermonTitle: "",
+                prayer: "", middleHymn: "", closingSermonHymn: "",
+                offeringCommittee: "", offeringPrayer: "", closingHymn: "51장"
+            }
+        ];
+
+        // 월별 탭 정의 (2026년 11월 ~ 2027년 12월)
+        const monthList = [
+            { id: 'all', label: '전체보기', year: null, month: null },
+            { id: '2026-11', label: '26년 11월', year: 2026, month: 11 },
+            { id: '2026-12', label: '26년 12월', year: 2026, month: 12 },
+            { id: '2027-1', label: '27년 1월', year: 2027, month: 1 },
+            { id: '2027-2', label: '2월', year: 2027, month: 2 },
+            { id: '2027-3', label: '3월', year: 2027, month: 3 },
+            { id: '2027-4', label: '4월', year: 2027, month: 4 },
+            { id: '2027-5', label: '5월', year: 2027, month: 5 },
+            { id: '2027-6', label: '6월', year: 2027, month: 6 },
+            { id: '2027-7', label: '7월', year: 2027, month: 7 },
+            { id: '2027-8', label: '8월', year: 2027, month: 8 },
+            { id: '2027-9', label: '9월', year: 2027, month: 9 },
+            { id: '2027-10', label: '10월', year: 2027, month: 10 },
+            { id: '2027-11', label: '11월', year: 2027, month: 11 },
+            { id: '2027-12', label: '12월', year: 2027, month: 12 }
+        ];
+
+        // 상태 관리
+        let selectedMonthId = 'all';
+        let searchQuery = '';
+        let currentModalItem = null;
+
+        // DOM 요소 참조
+        const monthTabsEl = document.getElementById('monthTabs');
+        const scheduleContainerEl = document.getElementById('scheduleContainer');
+        const printSheetContainerEl = document.getElementById('printSheetContainer');
+        const searchInputEl = document.getElementById('searchInput');
+        const clearSearchBtnEl = document.getElementById('clearSearchBtn');
+        const resetFilterBtnEl = document.getElementById('resetFilterBtn');
+        const emptyStateEl = document.getElementById('emptyState');
+        const currentViewTitleEl = document.getElementById('currentViewTitle');
+        const currentViewSubtitleEl = document.getElementById('currentViewSubtitle');
+
+        // 모달 요소 참조
+        const detailModalEl = document.getElementById('detailModal');
+        const modalBadgeEl = document.getElementById('modalBadge');
+        const modalDateTitleEl = document.getElementById('modalDateTitle');
+        const modalBodyEl = document.getElementById('modalBody');
+        const closeModalBtnEl = document.getElementById('closeModalBtn');
+        const closeModalFooterBtnEl = document.getElementById('closeModalFooterBtn');
+        const copyScheduleBtnEl = document.getElementById('copyScheduleBtn');
+        const printSingleBtnEl = document.getElementById('printSingleBtn');
+        const printBtnEl = document.getElementById('printBtn');
+        const toastEl = document.getElementById('toast');
+
+        // 빈 값 처리 유틸리티
+        function displayVal(val) {
+            return val && val.trim() !== '' ? val : '-';
+        }
+
+        // 검색어 하이라이트 함수
+        function highlightText(text, query) {
+            const safeText = displayVal(text);
+            if (!query || safeText === '-') return safeText;
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, 'gi');
+            return String(safeText).replace(regex, '<mark class="bg-yellow-200 text-slate-900 rounded px-0.5 font-semibold">$1</mark>');
+        }
+
+        // 월별 탭 렌더링
+        function renderTabs() {
+            monthTabsEl.innerHTML = monthList.map(tab => {
+                const isActive = tab.id === selectedMonthId;
+                const activeClasses = isActive
+                    ? 'bg-white text-skybrand-900 font-bold shadow-sm'
+                    : 'text-skybrand-100 hover:bg-white/10 hover:text-white font-medium';
+
+                return `
+                    <button
+                        data-month-id="${tab.id}"
+                        class="month-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all ${activeClasses}">
+                        ${tab.label}
+                    </button>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.month-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedMonthId = btn.dataset.monthId;
+                    renderTabs();
+                    renderSchedules();
+                });
+            });
+        }
+
+        // 필터링된 데이터 반환
+        function getFilteredData() {
+            return worshipData.filter(item => {
+                if (selectedMonthId !== 'all') {
+                    const targetTab = monthList.find(t => t.id === selectedMonthId);
+                    if (targetTab && (item.year !== targetTab.year || item.month !== targetTab.month)) {
+                        return false;
+                    }
+                }
+                if (searchQuery.trim() !== '') {
+                    const q = searchQuery.trim().toLowerCase();
+                    const searchableString = [
+                        `${item.year}년 ${item.month}월`,
+                        item.date,
+                        item.weekInMonth,
+                        item.yearWeek,
+                        item.season,
+                        item.prepHymns,
+                        item.presider,
+                        item.callToWorship,
+                        item.reading,
+                        item.openingHymn,
+                        item.scripture,
+                        item.sermonTitle,
+                        item.prayer,
+                        item.middleHymn,
+                        item.closingSermonHymn,
+                        item.offeringCommittee,
+                        item.offeringPrayer,
+                        item.closingHymn
+                    ].join(' ').toLowerCase();
+                    return searchableString.includes(q);
+                }
+                return true;
+            });
+        }
+
+        // 주차별 예배 카드 HTML 생성 (웹 화면용)
+        function createCardHTML(item) {
+            const q = searchQuery.trim();
+            const hasSeason = item.season && item.season.trim() !== '';
+
+            const hymnsList = [
+                { label: '입례', val: item.openingHymn },
+                { label: '찬송', val: item.middleHymn },
+                { label: '찬송', val: item.closingSermonHymn },
+                { label: '폐회', val: item.closingHymn }
+            ].filter(h => h.val && h.val.trim() !== '');
+
+            return `
+                <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-skybrand-300 transition-all duration-200 flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="px-5 py-3.5 bg-slate-50/90 border-b border-slate-100 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-skybrand-700 text-white">
+                                        ${highlightText(item.weekInMonth, q)}
+                                    </span>
+                                    <span class="text-base font-bold text-slate-900">${highlightText(item.date, q)}</span>
+                                </div>
+                                <span class="text-xs text-slate-500 font-medium">${item.time}</span>
+                            </div>
+                            ${hasSeason ? `
+                                <div class="pt-0.5">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                        ${highlightText(item.season, q)}
+                                    </span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="p-5 space-y-4">
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100 space-y-1.5">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="font-semibold text-skybrand-700 flex items-center gap-1">
+                                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>성경본문
+                                    </span>
+                                    <span class="font-bold text-slate-800 text-right">${highlightText(item.scripture, q)}</span>
+                                </div>
+                                <div class="pt-1 border-t border-skybrand-100/80">
+                                    <p class="text-sm font-bold text-slate-900 leading-snug">
+                                        ${item.sermonTitle ? highlightText(item.sermonTitle, q) : '<span class="text-slate-400 font-normal text-xs">설교제목 미기재</span>'}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm">
+                                <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                                    <span class="text-slate-500">예배인도</span>
+                                    <span class="font-semibold text-slate-800">${highlightText(item.presider, q)}</span>
+                                </div>
+                                <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                                    <span class="text-slate-500">대표기도</span>
+                                    <span class="font-semibold text-slate-800">${highlightText(item.prayer, q)}</span>
+                                </div>
+                                <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                                    <span class="text-slate-500">헌금위원</span>
+                                    <span class="font-semibold text-slate-800">${highlightText(item.offeringCommittee, q)}</span>
+                                </div>
+                                <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                                    <span class="text-slate-500">헌금기도</span>
+                                    <span class="font-semibold text-slate-800">${highlightText(item.offeringPrayer, q)}</span>
+                                </div>
+                                <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                                    <span class="text-slate-500">예배부름</span>
+                                    <span class="font-medium text-slate-700 truncate max-w-[110px]" title="${item.callToWorship}">${highlightText(item.callToWorship, q)}</span>
+                                </div>
+                                <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                                    <span class="text-slate-500">교독문</span>
+                                    <span class="font-medium text-slate-700 truncate max-w-[110px]" title="${item.reading}">${highlightText(item.reading, q)}</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 pt-1">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="text-slate-500 flex items-center gap-1 shrink-0">
+                                        <i data-lucide="music" class="w-3.5 h-3.5 text-skybrand-500"></i>예배찬송
+                                    </span>
+                                    <div class="flex flex-wrap justify-end gap-1">
+                                        ${hymnsList.length > 0 ? hymnsList.map(h => `
+                                            <span class="inline-flex items-center gap-0.5 bg-skybrand-50 text-skybrand-800 px-2 py-0.5 rounded font-semibold">
+                                                <span class="text-[10px] text-skybrand-500 font-normal">${h.label}</span>
+                                                ${highlightText(h.val, q)}
+                                            </span>
+                                        `).join('') : '<span class="text-slate-400">-</span>'}
+                                    </div>
+                                </div>
+                                ${item.prepHymns ? `
+                                    <div class="text-[11px] text-slate-500 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
+                                        <span class="font-semibold text-slate-600 mr-1">준비찬송:</span>
+                                        <span>${highlightText(item.prepHymns, q)}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-2.5 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 font-medium">${item.yearWeek}</span>
+                        <button
+                            onclick="openDetailModal('${item.id}')"
+                            class="inline-flex items-center gap-1 text-xs font-semibold text-skybrand-600 hover:text-skybrand-800 py-1 px-2.5 rounded-lg hover:bg-skybrand-50 transition-colors">
+                            <span>예배 순서지 상세보기</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        // 전체 스케줄 렌더링 (웹 화면용)
+        function renderSchedules() {
+            const filtered = getFilteredData();
+
+            const currentTab = monthList.find(t => t.id === selectedMonthId);
+            if (selectedMonthId === 'all') {
+                currentViewTitleEl.textContent = searchQuery ? `'${searchQuery}' 검색 결과` : '전체 월별·주차별 예배 일정';
+            } else {
+                currentViewTitleEl.textContent = `${currentTab.year}년 ${currentTab.month}월 주일 예배 안내`;
+            }
+            currentViewSubtitleEl.textContent = `총 ${filtered.length}건의 예배 순서 및 위원 내역이 표시됩니다.`;
+
+            if (filtered.length === 0) {
+                scheduleContainerEl.innerHTML = '';
+                emptyStateEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyStateEl.classList.add('hidden');
+
+            const grouped = {};
+            filtered.forEach(item => {
+                const key = `${item.year}년 ${item.month}월`;
+                if (!grouped[key]) grouped[key] = [];
+                grouped[key].push(item);
+            });
+
+            scheduleContainerEl.innerHTML = Object.entries(grouped).map(([monthTitle, items]) => {
+                return `
+                    <section class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+                                <span class="w-1.5 h-6 rounded-full bg-skybrand-600 inline-block"></span>
+                                ${monthTitle}
+                            </h3>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-600">
+                                ${items.length}회 예배
+                            </span>
+                            <div class="flex-1 h-px bg-slate-200"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${items.map(item => createCardHTML(item)).join('')}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // 전용 인쇄 양식 HTML 빌더 (월별·주차별 표 형식)
+        // =========================================================
+        function buildTablePrintHTML() {
+            const filtered = getFilteredData();
+            const currentTab = monthList.find(t => t.id === selectedMonthId);
+            const scopeTitle = selectedMonthId === 'all'
+                ? (searchQuery ? `검색 결과 (${searchQuery})` : '2026.11 ~ 2027.12 연간 전체 일정')
+                : `${currentTab.year}년 ${currentTab.month}월 예배 일정`;
+
+            const grouped = {};
+            filtered.forEach(item => {
+                const key = `${item.year}년 ${item.month}월`;
+                if (!grouped[key]) grouped[key] = [];
+                grouped[key].push(item);
+            });
+
+            const monthTablesHTML = Object.entries(grouped).map(([monthTitle, items]) => {
+                const rowsHTML = items.map(item => `
+                    <tr>
+                        <td style="font-weight:700;">${displayVal(item.weekInMonth)}<br><span style="font-weight:400; font-size:8.5px; color:#475569;">(${displayVal(item.yearWeek)})</span></td>
+                        <td style="font-weight:700;">${displayVal(item.date)}<br><span style="font-weight:400; font-size:8.5px; color:#475569;">${item.time}</span></td>
+                        <td>${displayVal(item.season)}</td>
+                        <td style="font-weight:700;">${displayVal(item.presider)}</td>
+                        <td>${displayVal(item.callToWorship)}</td>
+                        <td>${displayVal(item.reading)}</td>
+                        <td>${displayVal(item.openingHymn)}</td>
+                        <td style="font-weight:700;">${displayVal(item.prayer)}</td>
+                        <td class="text-left-cell" style="font-weight:600;">${displayVal(item.scripture)}</td>
+                        <td class="text-left-cell" style="font-weight:700;">${displayVal(item.sermonTitle)}</td>
+                        <td>${displayVal(item.middleHymn)} / ${displayVal(item.closingSermonHymn)}</td>
+                        <td style="font-weight:700;">${displayVal(item.offeringCommittee)}</td>
+                        <td>${displayVal(item.offeringPrayer)}</td>
+                        <td>${displayVal(item.closingHymn)}</td>
+                    </tr>
+                `).join('');
+
+                return `
+                    <div class="print-month-block">
+                        <div class="print-month-title">
+                            <span>■ ${monthTitle} 주일 예배 순서 및 위원 명단</span>
+                            <span style="font-size:10px; font-weight:500; color:#475569;">총 ${items.length}회 예배</span>
+                        </div>
+                        <table class="print-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:6.5%;">주차</th>
+                                    <th style="width:7.5%;">일자/시간</th>
+                                    <th style="width:9.5%;">절기</th>
+                                    <th style="width:5.5%;">인도</th>
+                                    <th style="width:7%;">예배부름</th>
+                                    <th style="width:8%;">교독문</th>
+                                    <th style="width:4.5%;">입례</th>
+                                    <th style="width:6.5%;">대표기도</th>
+                                    <th style="width:10.5%;">성경본문</th>
+                                    <th style="width:15.5%;">설교제목</th>
+                                    <th style="width:6.5%;">찬송(중/후)</th>
+                                    <th style="width:6.5%;">헌금위원</th>
+                                    <th style="width:5.5%;">헌금기도</th>
+                                    <th style="width:4.5%;">폐회</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHTML}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }).join('');
+
+            printSheetContainerEl.innerHTML = `
+                <div class="print-header">
+                    <div>
+                        <div style="font-size:11px; font-weight:600; color:#475569;">하늘빛교회 예배위원회</div>
+                        <h1 style="font-size:18px; font-weight:800; color:#0f172a; margin-top:2px;">주일 예배 순서 및 봉사위원 안내표</h1>
+                    </div>
+                    <div style="text-align:right; font-size:10.5px; color:#334155;">
+                        <div><strong>구분:</strong> ${scopeTitle}</div>
+                        <div><strong>예배시간:</strong> 주일 오전 10시 30분</div>
+                    </div>
+                </div>
+                ${monthTablesHTML}
+                <div style="margin-top:8px; font-size:9px; color:#64748b; display:flex; justify-content:space-between;">
+                    <span>※ 본 안내표는 하늘빛교회 2026~2027년 주일 예배 순서 내역을 기준으로 작성되었습니다.</span>
+                    <span>하늘빛교회</span>
+                </div>
+            `;
+        }
+
+        // 단일 주보(1주일 상세 순서표) 인쇄용 HTML 빌더
+        function buildSingleBulletinPrintHTML(item) {
+            printSheetContainerEl.innerHTML = `
+                <div class="single-bulletin-box">
+                    <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:12px;">
+                        <div style="font-size:12px; font-weight:600; color:#475569;">하늘빛교회 주일예배 순서지</div>
+                        <h1 style="font-size:21px; font-weight:800; color:#0f172a; margin:4px 0;">${item.date} (${item.weekInMonth})</h1>
+                        <div style="font-size:12px; color:#334155;">
+                            ${item.time} ${item.season ? ` · <strong>${item.season}</strong>` : ''} (${item.yearWeek})
+                        </div>
+                    </div>
+
+                    <table class="bulletin-table">
+                        <tbody>
+                            <tr>
+                                <th>준비찬송</th>
+                                <td>${displayVal(item.prepHymns)}</td>
+                            </tr>
+                            <tr>
+                                <th>예배인도</th>
+                                <td style="font-weight:700;">${displayVal(item.presider)}</td>
+                            </tr>
+                            <tr>
+                                <th>예배로의 부름</th>
+                                <td>${displayVal(item.callToWorship)}</td>
+                            </tr>
+                            <tr>
+                                <th>입례찬송</th>
+                                <td style="font-weight:700;">${displayVal(item.openingHymn)}</td>
+                            </tr>
+                            <tr>
+                                <th>교독문</th>
+                                <td>${displayVal(item.reading)}</td>
+                            </tr>
+                            <tr>
+                                <th>대표기도</th>
+                                <td style="font-weight:700;">${displayVal(item.prayer)}</td>
+                            </tr>
+                            <tr>
+                                <th>성경본문</th>
+                                <td style="font-weight:700;">${displayVal(item.scripture)}</td>
+                            </tr>
+                            <tr>
+                                <th>설교제목</th>
+                                <td style="font-weight:800; font-size:13.5px;">${displayVal(item.sermonTitle)}</td>
+                            </tr>
+                            <tr>
+                                <th>찬송 (전체/결단)</th>
+                                <td>${displayVal(item.middleHymn)} / ${displayVal(item.closingSermonHymn)}</td>
+                            </tr>
+                            <tr>
+                                <th>헌금위원</th>
+                                <td style="font-weight:700;">${displayVal(item.offeringCommittee)}</td>
+                            </tr>
+                            <tr>
+                                <th>헌금기도</th>
+                                <td style="font-weight:700;">${displayVal(item.offeringPrayer)}</td>
+                            </tr>
+                            <tr>
+                                <th>폐회찬송</th>
+                                <td style="font-weight:700;">${displayVal(item.closingHymn)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top:14px; text-align:right; font-size:11px; color:#475569;">
+                        하늘빛교회 예배위원회
+                    </div>
+                </div>
+            `;
+        }
+
+        // 상세 모달 열기
+        window.openDetailModal = function(id) {
+            const item = worshipData.find(d => d.id === id);
+            if (!item) return;
+
+            currentModalItem = item;
+            modalBadgeEl.textContent = `${item.weekInMonth} (${item.yearWeek})${item.season ? ' · ' + item.season : ''}`;
+            modalDateTitleEl.textContent = `${item.date} ${item.time} 예배 순서`;
+
+            modalBodyEl.innerHTML = `
+                <div class="bg-skybrand-50 p-4 rounded-xl border border-skybrand-100 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-semibold text-skybrand-700 flex items-center gap-1.5">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>성경본문
+                        </span>
+                        <span class="font-bold text-slate-900">${displayVal(item.scripture)}</span>
+                    </div>
+                    <div class="pt-1.5 border-t border-skybrand-200/60">
+                        <span class="text-xs text-skybrand-600 block mb-0.5">설교제목</span>
+                        <p class="text-base font-bold text-slate-900">${displayVal(item.sermonTitle)}</p>
+                    </div>
+                </div>
+
+                <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                    <div class="flex justify-between gap-4 px-4 py-2.5 bg-slate-50/50">
+                        <span class="text-slate-500 font-medium shrink-0">준비찬송</span>
+                        <span class="font-medium text-slate-800 text-right">${displayVal(item.prepHymns)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5">
+                        <span class="text-slate-500 font-medium">예배인도</span>
+                        <span class="font-bold text-slate-900">${displayVal(item.presider)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5 bg-slate-50/50">
+                        <span class="text-slate-500 font-medium">예배로의 부름</span>
+                        <span class="font-semibold text-slate-800">${displayVal(item.callToWorship)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5">
+                        <span class="text-slate-500 font-medium">교독문</span>
+                        <span class="font-semibold text-slate-800">${displayVal(item.reading)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5 bg-slate-50/50">
+                        <span class="text-slate-500 font-medium">입례 찬송</span>
+                        <span class="font-semibold text-skybrand-700">${displayVal(item.openingHymn)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5">
+                        <span class="text-slate-500 font-medium">대표기도</span>
+                        <span class="font-bold text-slate-900">${displayVal(item.prayer)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5 bg-slate-50/50">
+                        <span class="text-slate-500 font-medium">찬송 (전체/중)</span>
+                        <span class="font-semibold text-skybrand-700">${displayVal(item.middleHymn)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5">
+                        <span class="text-slate-500 font-medium">찬송 (결단/헌금)</span>
+                        <span class="font-semibold text-skybrand-700">${displayVal(item.closingSermonHymn)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5 bg-slate-50/50">
+                        <span class="text-slate-500 font-medium">헌금위원</span>
+                        <span class="font-bold text-slate-900">${displayVal(item.offeringCommittee)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5">
+                        <span class="text-slate-500 font-medium">헌금기도</span>
+                        <span class="font-bold text-slate-900">${displayVal(item.offeringPrayer)}</span>
+                    </div>
+                    <div class="flex justify-between gap-4 px-4 py-2.5 bg-slate-50/50">
+                        <span class="text-slate-500 font-medium">폐회찬송</span>
+                        <span class="font-semibold text-skybrand-700">${displayVal(item.closingHymn)}</span>
+                    </div>
+                </div>
+            `;
+
+            detailModalEl.classList.remove('hidden');
+            detailModalEl.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        // 모달 닫기
+        function closeDetailModal() {
+            detailModalEl.classList.add('hidden');
+            detailModalEl.classList.remove('flex');
+            currentModalItem = null;
+        }
+
+        // 클립보드 복사 기능
+        function copyScheduleText() {
+            if (!currentModalItem) return;
+            const item = currentModalItem;
+            const textToCopy = `[하늘빛교회 ${item.date} (${item.weekInMonth}) ${item.time} 예배 안내]
+${item.season ? `■ 절기: ${item.season}\n` : ''}■ 준비찬송: ${displayVal(item.prepHymns)}
+■ 예배인도: ${displayVal(item.presider)}
+■ 예배로의 부름: ${displayVal(item.callToWorship)}
+■ 교독문: ${displayVal(item.reading)}
+■ 입례찬송: ${displayVal(item.openingHymn)}
+■ 대표기도: ${displayVal(item.prayer)}
+■ 성경본문: ${displayVal(item.scripture)}
+■ 설교제목: ${displayVal(item.sermonTitle)}
+■ 찬송: ${displayVal(item.middleHymn)} / ${displayVal(item.closingSermonHymn)}
+■ 헌금위원: ${displayVal(item.offeringCommittee)}
+■ 헌금기도: ${displayVal(item.offeringPrayer)}
+■ 폐회찬송: ${displayVal(item.closingHymn)}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('예배 순서가 클립보드에 복사되었습니다.');
+            } catch (err) {
+                showToast('복사에 실패했습니다.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 토스트 알림 표시
+        function showToast(msg) {
+            document.getElementById('toastMessage').textContent = msg;
+            toastEl.classList.remove('hidden');
+            toastEl.classList.add('flex');
+            setTimeout(() => {
+                toastEl.classList.add('hidden');
+                toastEl.classList.remove('flex');
+            }, 2500);
+        }
+
+        // 이벤트 리스너 등록
+        searchInputEl.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            if (searchQuery.length > 0) {
+                clearSearchBtnEl.classList.remove('hidden');
+            } else {
+                clearSearchBtnEl.classList.add('hidden');
+            }
+            renderSchedules();
+        });
+
+        clearSearchBtnEl.addEventListener('click', () => {
+            searchQuery = '';
+            searchInputEl.value = '';
+            clearSearchBtnEl.classList.add('hidden');
+            renderSchedules();
+        });
+
+        resetFilterBtnEl.addEventListener('click', () => {
+            selectedMonthId = 'all';
+            searchQuery = '';
+            searchInputEl.value = '';
+            clearSearchBtnEl.classList.add('hidden');
+            renderTabs();
+            renderSchedules();
+        });
+
+        closeModalBtnEl.addEventListener('click', closeDetailModal);
+        closeModalFooterBtnEl.addEventListener('click', closeDetailModal);
+        detailModalEl.addEventListener('click', (e) => {
+            if (e.target === detailModalEl) closeDetailModal();
+        });
+
+        copyScheduleBtnEl.addEventListener('click', copyScheduleText);
+
+        // 상단 인쇄용 표 출력 버튼
+        printBtnEl.addEventListener('click', () => {
+            buildTablePrintHTML();
+            window.print();
+        });
+
+        // 상세 모달 내 단일 주일 순서표 인쇄 버튼
+        printSingleBtnEl.addEventListener('click', () => {
+            if (!currentModalItem) return;
+            buildSingleBulletinPrintHTML(currentModalItem);
+            window.print();
+        });
+
+        // 브라우저 기본 단축키(Ctrl+P / Cmd+P) 인쇄 시에도 전용 표 양식으로 자동 준비
+        window.addEventListener('beforeprint', () => {
+            if (!printSheetContainerEl.innerHTML.trim()) {
+                buildTablePrintHTML();
+            }
+        });
+
+        // 초기 렌더링 실행
+        renderTabs();
+        renderSchedules();
+    </script>
+</body>
+</html>
